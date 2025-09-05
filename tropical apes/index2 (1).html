@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HARLEY — Empowered, Accessible Jobs</title>
+    <meta
+      name="description"
+      content="HARLEY helps disabled people discover accessible, inclusive jobs. Search by accessibility needs, role, location, and work style."
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* =====================
+             Base + Theme Vars
+             ===================== */
+      :root {
+        --bg: #ffffff;
+        --text: #1f2937;
+        --muted: #6b7280;
+        --brand: #f03e3e;
+        --brand-2: #ff6b6b;
+        --panel: #f8fafc;
+        --panel-2: #eef2f7;
+        --ring: #cbd5e1;
+        --ok: #10b981;
+        --warn: #f59e0b;
+        --radius: 14px;
+        --shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
+        --fs-base: 16px;
+      }
+      html {
+        font-size: var(--fs-base);
+        scroll-behavior: smooth;
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: "Nunito", system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+      }
+      .hc {
+        /* High contrast mode */
+        --bg: #000;
+        --text: #fff;
+        --muted: #d1d5db;
+        --panel: #0a0a0a;
+        --panel-2: #111;
+        --ring: #444;
+        --brand: #fff;
+        --brand-2: #fff;
+      }
+      .hc .chip {
+        color: white;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition: none !important;
+          scroll-behavior: auto;
+        }
+      }
+
+      /* Skip link */
+      .skip-link {
+        position: absolute;
+        left: -9999px;
+        top: auto;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+      }
+      .skip-link:focus {
+        left: 1rem;
+        top: 1rem;
+        width: auto;
+        height: auto;
+        padding: 0.5rem 0.75rem;
+        background: #fff;
+        color: #111;
+        border-radius: 0.5rem;
+        box-shadow: var(--shadow);
+        z-index: 9999;
+      }
+
+      /* Header / Nav */
+      header {
+        position: relative;
+        min-height: 78vh;
+        display: grid;
+        place-items: center;
+        padding-bottom: 4rem;
+        background: linear-gradient(
+            rgba(20, 20, 20, 0.55),
+            rgba(20, 20, 20, 0.55)
+          ),
+          url("heroLarge.jpg") center/cover no-repeat;
+        color: #fff;
+        isolation: isolate;
+      }
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(140%) blur(8px);
+        background: rgba(0, 0, 0, 0.55);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .nav-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0.75rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .brand {
+        font-weight: 900;
+        letter-spacing: 0.06em;
+        font-size: 1.25rem;
+        text-decoration: none;
+        color: #fff;
+      }
+      .nav-links {
+        list-style: none;
+        display: flex;
+        gap: 1.25rem;
+        margin: 0;
+        padding: 0;
+      }
+      .nav-links a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+      }
+      .nav-links a:focus,
+      .nav-links a:hover {
+        text-decoration: underline;
+      }
+      .nav-cta {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .btn,
+      button,
+      [role="button"] {
+        font: inherit;
+      }
+      .btn {
+        border: 1px solid transparent;
+        border-radius: 999px;
+        padding: 0.6rem 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .btn-primary {
+        background: var(--brand);
+        color: #fff;
+      }
+      .hc .btn-primary {
+        background: var(--brand);
+        color: #000; /* Changed text to black in high contrast mode */
+        border: 2px solid #fff; /* Added border for better visibility */
+      }
+      .btn-primary:hover,
+      .btn-primary:focus {
+        filter: brightness(1.1);
+      }
+      .btn-ghost {
+        background: transparent;
+        color: #fff;
+        border-color: rgba(255, 255, 255, 0.35);
+      }
+      .btn-ghost:hover,
+      .btn-ghost:focus {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .hero {
+        width: 100%;
+        max-width: 1200px;
+        margin-inline: auto;
+        padding: 5rem 1rem 2rem;
+        text-align: center;
+      }
+      .hero h1 {
+        font-size: clamp(2.2rem, 4vw, 3.5rem);
+        margin: 0 0 0.5rem;
+        color: var(--brand-2);
+      }
+      .hero p {
+        margin: 0 0 1.5rem;
+        color: #f1f5f9;
+        font-size: clamp(1rem, 2.4vw, 1.25rem);
+      }
+
+      /* Controls: accessibility tools */
+      .toolbar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        justify-content: center;
+        margin-top: 1rem;
+      }
+      .switch {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        border: 1px solid var(--ring);
+        padding: 0.4rem 0.7rem;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.9);
+        color: #111;
+      }
+      .hc .switch {
+        background: #111;
+        color: #fff;
+        border-color: #444;
+      }
+      .range {
+        accent-color: var(--brand);
+      }
+
+      /* Search panel */
+      .search {
+        max-width: 1100px;
+        margin: 1.5rem auto 0;
+        padding: 1rem;
+        display: flex;
+        gap: 0.75rem;
+        grid-template-columns: 1.2fr 0.9fr 0.9fr 0.8fr auto;
+        background: var(--panel);
+        border: 1px solid var(--ring);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+      }
+      .search input,
+      .search select {
+        width: 100%;
+        padding: 0.75rem 0.85rem;
+        border-radius: 0.75rem;
+        border: 1px solid var(--ring);
+        background: #fff;
+        color: #222; /* Added explicit color for normal mode */
+      }
+      .hc .search input,
+      .hc .search select {
+        background: #000;
+        color: #fff; /* Fixed: white text on black background in high contrast */
+        border-color: #333;
+      }
+
+      /* Tags Filter */
+      .filters {
+        max-width: 1100px;
+        margin: 0.75rem auto 0;
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .sr-only {
+        align-content: center;
+        color: black;
+      }
+      .hc .sr-only {
+        color: white;
+      }
+      .chip {
+        border: 1px solid var(--ring);
+        padding: 0.4rem 0.7rem;
+        border-radius: 999px;
+        background: var(--panel-2);
+        font-weight: 600;
+        cursor: pointer;
+        user-select: none;
+      }
+      .chip[aria-pressed="true"] {
+        outline: 3px solid var(--brand-2);
+        background: #fff;
+      }
+
+      /* Grid */
+      main {
+        max-width: 1200px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      .results-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.75rem;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1rem;
+      }
+
+      .card {
+        background: #fff;
+        border: 1px solid var(--ring);
+        border-radius: var(--radius);
+        padding: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        box-shadow: var(--shadow);
+      }
+      .hc .card {
+        background: #000;
+      }
+      .card h3 {
+        margin: 0.25rem 0;
+        font-size: 1.1rem;
+      }
+      .meta {
+        font-size: 0.9rem;
+        color: var(--muted);
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+      }
+      .badge {
+        border: 1px solid var(--ring);
+        border-radius: 999px;
+        padding: 0.25rem 0.55rem;
+        font-size: 0.75rem;
+      }
+      .actions {
+        margin-top: auto;
+        display: flex;
+        gap: 0.5rem;
+      }
+
+      /* Section dividers */
+      .section {
+        padding: 3rem 1rem;
+        background: var(--panel);
+        border-top: 1px solid var(--ring);
+        border-bottom: 1px solid var(--ring);
+      }
+      .section h2 {
+        max-width: 1200px;
+        margin: 0 auto 1rem;
+        color: var(--brand);
+      }
+
+      /* About carousel (simple + a11y) */
+      .carousel {
+        max-width: 1100px;
+        margin: 1rem auto 0;
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .carousel img {
+        width: 100%;
+        height: 620px;
+        object-fit: fill;
+        display: block;
+      }
+      .carousel button {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        border: none;
+        padding: 0.6rem;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+      .carousel .prev {
+        left: 0.5rem;
+      }
+      .carousel .next {
+        right: 0.5rem;
+      }
+
+      /* Footer */
+      footer {
+        background: #0b0b0b;
+        color: #fff;
+      }
+      .footer-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 2rem 1rem;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 1rem;
+      }
+      footer a {
+        color: #fff;
+        text-decoration: none;
+      }
+      footer a:hover {
+        text-decoration: underline;
+      }
+
+      /* Modal (Sign In / Create Account) */
+      dialog {
+        border: none;
+        border-radius: var(--radius);
+        width: min(560px, 92vw);
+        padding: 0;
+        box-shadow: var(--shadow);
+      }
+      dialog::backdrop {
+        background: rgba(0, 0, 0, 0.55);
+      }
+      .dialog-body {
+        padding: 1.25rem;
+        background: var(--panel);
+        border: 1px solid var(--ring);
+        border-radius: var(--radius);
+      }
+      .dialog-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+      .dialog-head h3 {
+        margin: 0.25rem 0;
+        color: var(--brand);
+      }
+      .dialog-form {
+        margin-top: 0.75rem;
+        display: grid;
+        gap: 0.5rem;
+      }
+      .dialog-form label {
+        font-weight: 700;
+      }
+      .dialog-form input {
+        padding: 0.7rem 0.85rem;
+        border-radius: 0.7rem;
+        border: 1px solid var(--ring);
+        background: #fff;
+      }
+
+      /* Responsive tweaks */
+      @media (max-width: 860px) {
+        .search {
+          grid-template-columns: 1fr 1fr;
+        }
+        .hide-sm {
+          display: none;
+        }
+      }
+
+      /* Removed redundant styles that were causing issues */
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- NAV -->
+    <nav class="nav" aria-label="Main">
+      <div class="nav-inner">
+        <a href="#" class="brand" aria-label="HARLEY Home">HARLEY</a>
+        <ul class="nav-links" role="list">
+          <li><a href="#main">Jobs</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <div class="nav-cta">
+          <button
+            class="btn btn-ghost"
+            id="toggle-contrast"
+            aria-pressed="false"
+            title="Toggle high-contrast"
+          >
+            High Contrast
+          </button>
+          <button class="btn btn-primary" id="open-auth">Sign In</button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <header>
+      <section class="hero" aria-labelledby="tagline">
+        <h1 id="tagline">
+          Get the job you dream of — with the accessibility you deserve
+        </h1>
+        <p>
+          Find inclusive roles filtered by your needs: screen-reader friendly,
+          wheelchair accessible spaces, sign-language support, remote-first and
+          more.
+        </p>
+
+        <div class="toolbar" aria-label="Accessibility tools">
+          <div class="switch" role="group" aria-label="Text size">
+            <label for="fontRange">Text size</label>
+            <input
+              id="fontRange"
+              class="range"
+              type="range"
+              min="14"
+              max="20"
+              step="1"
+              value="16"
+              aria-valuemin="14"
+              aria-valuemax="20"
+              aria-valuenow="16"
+              aria-label="Adjust base font size"
+            />
+          </div>
+          <div class="switch" role="group" aria-label="Reduce motion">
+            <label for="motionToggle">Reduced motion</label>
+            <input id="motionToggle" type="checkbox" />
+          </div>
+        </div>
+
+        <!-- SEARCH BAR -->
+        <form
+          class="search"
+          id="searchForm"
+          autocomplete="off"
+          role="search"
+          aria-label="Job search"
+        >
+          <label class="sr-only" for="q">Keyword</label>
+          <input
+            id="q"
+            name="q"
+            placeholder="Keyword e.g. Support, Developer, Designer"
+          />
+
+          <label class="sr-only" for="loc">Location</label>
+          <input id="loc" name="loc" placeholder="Location or Remote" />
+
+          <label class="sr-only" for="type">Type</label>
+          <select id="type" name="type" aria-label="Job type">
+            <option value="">Any type</option>
+            <option>Full-time</option>
+            <option>Part-time</option>
+            <option>Contract</option>
+            <option>Internship</option>
+          </select>
+
+          <label class="sr-only" for="workstyle">Work style</label>
+          <select id="workstyle" name="workstyle" aria-label="Work style">
+            <option value="">Any</option>
+            <option>On-site</option>
+            <option>Hybrid</option>
+            <option>Remote</option>
+          </select>
+
+          <button
+            class="btn btn-primary"
+            type="submit"
+            aria-label="Apply filters"
+          >
+            Search
+          </button>
+        </form>
+
+        <!-- ACCESSIBILITY TAGS -->
+        <div class="filters" role="group" aria-label="Accessibility filters">
+          <button class="chip" data-tag="screen-reader" aria-pressed="false">
+            Screen-reader friendly
+          </button>
+          <button class="chip" data-tag="wheelchair" aria-pressed="false">
+            Wheelchair access
+          </button>
+          <button class="chip" data-tag="sign-language" aria-pressed="false">
+            Sign language friendly
+          </button>
+          <button class="chip" data-tag="flex-hours" aria-pressed="false">
+            Flexible hours
+          </button>
+          <button class="chip" data-tag="neurodiversity" aria-pressed="false">
+            Neurodiversity support
+          </button>
+        </div>
+      </section>
+    </header>
+
+    <!-- RESULTS -->
+    <main id="main" tabindex="-1">
+      <div class="results-head">
+        <h2 aria-live="polite" aria-atomic="true">
+          <span id="count">0</span> jobs found
+        </h2>
+        <div class="hide-sm">
+          <label for="sort">Sort</label>
+          <select id="sort" aria-label="Sort results">
+            <option value="relevance">Relevance</option>
+            <option value="latest">Newest</option>
+            <option value="salary">Highest salary</option>
+          </select>
+        </div>
+      </div>
+      <section class="grid" id="grid" aria-label="Job listings"></section>
+    </main>
+
+    <!-- WHY / ABOUT -->
+    <section id="about" class="section" aria-labelledby="about-title">
+      <h2 id="about-title">Our story</h2>
+      <p style="max-width: 1100px; margin: 0 auto">
+        HARLEY was built for and with disabled creators, technologists, and
+        advocates. Our mission is simple: match people with inclusive employers
+        and remove the invisible friction in hiring—by surfacing accessibility
+        info upfront.
+      </p>
+
+      <div
+        class="carousel"
+        aria-roledescription="carousel"
+        aria-label="Community"
+        aria-live="polite"
+      >
+        <img
+          id="slideImg"
+          src="hand1.jpg"
+          alt="Engineer testing adaptive device at workbench"
+        />
+        <button class="prev" aria-label="Previous slide" id="prev">◀</button>
+        <button class="next" aria-label="Next slide" id="next">▶</button>
+      </div>
+    </section>
+
+    <!-- CONTACT / FOOTER -->
+    <footer id="contact" role="contentinfo">
+      <div class="footer-inner">
+        <div>
+          <strong style="letter-spacing: 0.06em">HARLEY</strong>
+          <p>Accessible jobs for everyone.</p>
+        </div>
+        <div>
+          <p><strong>Links</strong></p>
+          <p><a href="#main">Jobs</a></p>
+          <p><a href="#about">About</a></p>
+        </div>
+        <div>
+          <p><strong>Contact</strong></p>
+          <p><a href="mailto:harley@gmail.com">harley@gmail.com</a></p>
+          <p><a href="tel:000000">+977 9845050505</a></p>
+        </div>
+        <div>
+          <p><strong>Follow</strong></p>
+          <p><a href="#">Twitter / X</a></p>
+          <p><a href="#">Instagram</a></p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Auth dialog -->
+    <dialog id="auth">
+      <div class="dialog-body" role="document">
+        <div class="dialog-head">
+          <h3>Create account</h3>
+          <button class="btn btn-ghost" id="close-auth" aria-label="Close">
+            ✕
+          </button>
+        </div>
+        <form class="dialog-form" id="authForm">
+          <label for="first">First name</label>
+          <input id="first" required placeholder="John" />
+          <label for="last">Last name</label>
+          <input id="last" required placeholder="Smith" />
+          <label for="email">Email</label>
+          <input
+            id="email"
+            type="email"
+            required
+            placeholder="example@email.com"
+          />
+          <button class="btn btn-primary" type="submit">Stay Connected</button>
+        </form>
+      </div>
+    </dialog>
+
+    <script>
+      // =============== Mock data (client side only)
+      const JOBS = [
+        {
+          id: 1,
+          title: "Remote Customer Support Specialist",
+          company: "CareLink",
+          location: "Remote",
+          type: "Full-time",
+          workstyle: "Remote",
+          salary: 52000,
+          tags: ["screen-reader", "flex-hours"],
+          posted: "2025-09-01",
+        },
+        {
+          id: 2,
+          title: "Front-End Developer",
+          company: "BrightApps",
+          location: "Kathmandu",
+          type: "Full-time",
+          workstyle: "Hybrid",
+          salary: 90000,
+          tags: ["screen-reader", "neurodiversity"],
+          posted: "2025-08-28",
+        },
+        {
+          id: 3,
+          title: "Community Manager",
+          company: "Inclusion Hub",
+          location: "Remote",
+          type: "Part-time",
+          workstyle: "Remote",
+          salary: 30000,
+          tags: ["flex-hours", "sign-language"],
+          posted: "2025-08-30",
+        },
+        {
+          id: 4,
+          title: "Receptionist",
+          company: "OpenSpace Co-Work",
+          location: "Pokhara",
+          type: "Full-time",
+          workstyle: "On-site",
+          salary: 40000,
+          tags: ["wheelchair"],
+          posted: "2025-08-22",
+        },
+        {
+          id: 5,
+          title: "UX Designer",
+          company: "Insight Studio",
+          location: "Lalitpur",
+          type: "Contract",
+          workstyle: "Hybrid",
+          salary: 110000,
+          tags: ["screen-reader", "flex-hours", "neurodiversity"],
+          posted: "2025-08-31",
+        },
+        {
+          id: 6,
+          title: "Sign Language Interpreter",
+          company: "BridgeComm",
+          location: "Remote",
+          type: "Contract",
+          workstyle: "Remote",
+          salary: 70000,
+          tags: ["sign-language", "flex-hours"],
+          posted: "2025-09-02",
+        },
+        {
+          id: 7,
+          title: "Data Entry Associate",
+          company: "DocuRight",
+          location: "Biratnagar",
+          type: "Part-time",
+          workstyle: "On-site",
+          salary: 28000,
+          tags: ["screen-reader", "wheelchair"],
+          posted: "2025-08-20",
+        },
+      ];
+
+      // =============== State
+      const state = {
+        q: "",
+        loc: "",
+        type: "",
+        workstyle: "",
+        tags: new Set(),
+        sort: "relevance",
+        reducedMotion: false,
+      };
+
+      // =============== Helpers
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const $$ = (sel, root = document) =>
+        Array.from(root.querySelectorAll(sel));
+      const savePrefs = () =>
+        localStorage.setItem(
+          "harley-prefs",
+          JSON.stringify({
+            tags: [...state.tags],
+            q: state.q,
+            loc: state.loc,
+            type: state.type,
+            workstyle: state.workstyle,
+            sort: state.sort,
+            fs: getComputedStyle(document.documentElement).fontSize,
+            hc: document.body.classList.contains("hc"),
+            rm: state.reducedMotion,
+          })
+        );
+      const loadPrefs = () => {
+        try {
+          const p = JSON.parse(localStorage.getItem("harley-prefs"));
+          if (!p) return;
+          (p.tags || []).forEach(t => state.tags.add(t));
+          state.q = p.q || "";
+          state.loc = p.loc || "";
+          state.type = p.type || "";
+          state.workstyle = p.workstyle || "";
+          state.sort = p.sort || "relevance";
+          state.reducedMotion = !!p.rm;
+          if (p.hc) document.body.classList.add("hc");
+          if (p.fs) document.documentElement.style.fontSize = p.fs;
+          $("#fontRange").value = parseInt(p.fs || "16px", 10);
+          $("#motionToggle").checked = !!p.rm;
+          $("#q").value = state.q;
+          $("#loc").value = state.loc;
+          $("#type").value = state.type;
+          $("#workstyle").value = state.workstyle;
+          $("#sort").value = state.sort;
+          $$(".chip").forEach(ch =>
+            ch.setAttribute(
+              "aria-pressed",
+              state.tags.has(ch.dataset.tag) ? "true" : "false"
+            )
+          );
+        } catch (e) {}
+      };
+
+      // =============== Render
+      function renderJobs() {
+        const grid = $("#grid");
+        const count = $("#count");
+
+        // Filter
+        const q = state.q.trim().toLowerCase();
+        const loc = state.loc.trim().toLowerCase();
+        let items = JOBS.filter(
+          j =>
+            (!q ||
+              j.title.toLowerCase().includes(q) ||
+              j.company.toLowerCase().includes(q)) &&
+            (!loc ||
+              j.location.toLowerCase().includes(loc) ||
+              (loc === "remote" && j.workstyle === "Remote")) &&
+            (!state.type || j.type === state.type) &&
+            (!state.workstyle || j.workstyle === state.workstyle) &&
+            [...state.tags].every(t => j.tags.includes(t))
+        );
+
+        // Sort
+        if (state.sort === "latest")
+          items.sort((a, b) => new Date(b.posted) - new Date(a.posted));
+        else if (state.sort === "salary")
+          items.sort((a, b) => b.salary - a.salary);
+
+        count.textContent = items.length;
+
+        // Build cards
+        grid.innerHTML = items
+          .map(
+            j => `
+      <article class="card" tabindex="0" aria-labelledby="job-${j.id}-title">
+        <div class="meta"><span class="badge">${
+          j.type
+        }</span><span class="badge">${j.workstyle}</span><span class="badge">${
+              j.location
+            }</span></div>
+        <h3 id="job-${j.id}-title">${j.title}</h3>
+        <div class="meta">${j.company}</div>
+        <div class="meta">Salary ~ NPR ${j.salary.toLocaleString()}</div>
+        <div class="meta" aria-label="Accessibility features">
+          ${j.tags
+            .map(t => `<span class="badge">${labelForTag(t)}</span>`)
+            .join(" ")}
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" data-apply="${j.id}">Apply</button>
+          <button class="btn btn-ghost" data-save="${j.id}">Save</button>
+        </div>
+      </article>
+    `
+          )
+          .join("");
+      }
+
+      function labelForTag(t) {
+        return (
+          {
+            "screen-reader": "Screen-reader OK",
+            wheelchair: "Wheelchair access",
+            "sign-language": "Sign language",
+            "flex-hours": "Flexible hours",
+            neurodiversity: "Neurodiversity support",
+          }[t] || t
+        );
+      }
+
+      // =============== Events
+      window.addEventListener("DOMContentLoaded", () => {
+        // Prefs
+        loadPrefs();
+
+        // Search form inputs
+        $("#searchForm").addEventListener("submit", e => {
+          e.preventDefault();
+          state.q = $("#q").value;
+          state.loc = $("#loc").value;
+          state.type = $("#type").value;
+          state.workstyle = $("#workstyle").value;
+          renderJobs();
+          savePrefs();
+        });
+        ["q", "loc", "type", "workstyle"].forEach(id =>
+          $("#" + id).addEventListener("change", () => {
+            state[id] = $("#" + id).value;
+            renderJobs();
+            savePrefs();
+          })
+        );
+
+        // Chips
+        $$(".chip").forEach(chip =>
+          chip.addEventListener("click", () => {
+            const on = chip.getAttribute("aria-pressed") === "true";
+            chip.setAttribute("aria-pressed", String(!on));
+            if (on) state.tags.delete(chip.dataset.tag);
+            else state.tags.add(chip.dataset.tag);
+            renderJobs();
+            savePrefs();
+          })
+        );
+
+        // Sort
+        $("#sort").addEventListener("change", () => {
+          state.sort = $("#sort").value;
+          renderJobs();
+          savePrefs();
+        });
+
+        // Contrast
+        $("#toggle-contrast").addEventListener("click", e => {
+          const on = document.body.classList.toggle("hc");
+          e.currentTarget.setAttribute("aria-pressed", String(on));
+          savePrefs();
+        });
+
+        // Font size
+        $("#fontRange").addEventListener("input", e => {
+          const px = e.target.value + "px";
+          document.documentElement.style.fontSize = px;
+          e.target.setAttribute("aria-valuenow", e.target.value);
+          savePrefs();
+        });
+
+        // Motion toggle (for our simple carousel interval)
+        $("#motionToggle").addEventListener("change", e => {
+          state.reducedMotion = e.target.checked;
+          savePrefs();
+          if (state.reducedMotion) stopCarousel();
+          else startCarousel();
+        });
+
+        // Auth dialog
+        const auth = $("#auth");
+        $("#open-auth").addEventListener("click", () => auth.showModal());
+        $("#close-auth").addEventListener("click", () => auth.close());
+        $("#authForm").addEventListener("submit", e => {
+          e.preventDefault();
+          auth.close();
+          alert("Thanks! We'll keep you posted with inclusive roles.");
+        });
+
+        // Initial render
+        renderJobs();
+
+        // Grid delegation for Apply/Save
+        $("#grid").addEventListener("click", e => {
+          const a = e.target.closest("[data-apply]");
+          const s = e.target.closest("[data-save]");
+          if (a) {
+            const id = +a.dataset.apply;
+            const job = JOBS.find(j => j.id === id);
+            alert(`Applied to ${job.title} @ ${job.company}`);
+          }
+          if (s) {
+            const id = +s.dataset.save;
+            const saved = JSON.parse(
+              localStorage.getItem("saved-jobs") || "[]"
+            );
+            if (!saved.includes(id)) saved.push(id);
+            localStorage.setItem("saved-jobs", JSON.stringify(saved));
+            e.target.textContent = "Saved";
+          }
+        });
+
+        // Carousel
+        initCarousel();
+      });
+
+      // =============== Simple accessible carousel
+      const slides = [
+        {
+          src: "hand1.jpg",
+          alt: "Woman smiling with assistive tech at a cafe table",
+        },
+        {
+          src: "hand2.jpg",
+          alt: "Man using wheelchair collaborating with team",
+        },
+        { src: "hand4.jpg", alt: "Technician calibrating a robotic arm" },
+      ];
+      let idx = 0,
+        timer = null;
+      function setSlide(i) {
+        idx = (i + slides.length) % slides.length;
+        const s = slides[idx];
+        const img = document.getElementById("slideImg");
+        img.src = s.src;
+        img.alt = s.alt;
+      }
+      function next() {
+        setSlide(idx + 1);
+      }
+      function prev() {
+        setSlide(idx - 1);
+      }
+      function startCarousel() {
+        if (timer) clearInterval(timer);
+        timer = setInterval(() => {
+          if (!state.reducedMotion) next();
+        }, 4500);
+      }
+      function stopCarousel() {
+        if (timer) clearInterval(timer);
+        timer = null;
+      }
+      function initCarousel() {
+        setSlide(0);
+        document.getElementById("next").addEventListener("click", next);
+        document.getElementById("prev").addEventListener("click", prev);
+        const prefersReduced = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+        state.reducedMotion = prefersReduced || state.reducedMotion;
+        document.getElementById("motionToggle").checked = state.reducedMotion;
+        if (!state.reducedMotion) startCarousel();
+      }
+    </script>
+  </body>
+</html>
